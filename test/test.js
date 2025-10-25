@@ -30,7 +30,7 @@ for (const sample of fs.readdirSync('test/samples')) {
 			const parts = file.split(/[\/\\]/);
 			const basename = parts.pop();
 
-			if (basename === 'index.js' || basename === 'index.ts' || basename === 'types.d.ts') {
+			if (basename === 'index.js' || basename === 'index.ts' || basename === 'types.d.ts' || basename === 'index.mjs') {
 				const name = [sample, ...parts].join('/');
 				modules[name] = `${dir}/input/${file}`;
 				compilerOptions.paths[name] = [`./samples/${sample}/input/${file}`];
